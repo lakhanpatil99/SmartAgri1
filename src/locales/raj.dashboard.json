@@ -1,0 +1,77 @@
+{
+  "navbar": {
+    "brand": "स्मार्ट एग्री",
+    "dashboard": "डैशबोर्ड",
+    "rainwater": "बरसात रो पाणी",
+    "knowledgeHub": "खेती ज्ञान केंद्र",
+    "irrigationScheduler": "सिंचाई वेळ-सारणी",
+    "profile": "प्रोफाइल",
+    "logout": "लॉग आउट",
+    "language": "भाषा"
+  },
+  "dashboard": {
+    "title": "स्मार्ट खेती डैशबोर्ड",
+    "welcome": "फिर राम-राम, {{name}}! थारो खेती रो सार यहाँ है.",
+    "viewSoilData": "माटी रो डेटा देखो",
+    "noData": "कोनी डेटा उपलब्ध नै",
+    "updated": "अपडेटेड"
+  },
+  "soilData": {
+    "title": "माटी डेटा",
+    "moisture": "नमी",
+    "moisturePercent": "नमी (%)",
+    "temperature": "तापमान",
+    "temperatureC": "तापमान (°C)",
+    "ph": "pH रो स्तर",
+    "npk": "NPK",
+    "n": "N",
+    "p": "P",
+    "k": "K",
+    "updated": "अपडेटेड"
+  },
+  "irrigation": {
+    "title": "सिंचाई रो हाल",
+    "optimal": "ठीक-ठाक नमी",
+    "needed": "सिंचाई जरूरी",
+    "notNeeded": "सिंचाई री जरुरत नै",
+    "currentMoisture": "अजकी नमी",
+    "temperature": "तापमान"
+  },
+  "crops": {
+    "title": "सुझाई गई फसल",
+    "water": {
+      "low": "थोड़ो पाणी",
+      "medium": "मध्यम पाणी",
+      "high": "घणो पाणी"
+    },
+    "season": {
+      "kharif": "खरीफ",
+      "rabi": "रबी"
+    },
+    "rice": {
+      "name": "धान/चावल",
+      "season": "खरीफ",
+      "waterNeeds": "घणो",
+      "benefits": ["ऊंचो उत्पादन", "सारो बाजार भाव", "गीली जमीन में उपयुक्त"]
+    },
+    "wheat": {
+      "name": "गेहूं",
+      "season": "रबी",
+      "waterNeeds": "मध्यम",
+      "benefits": ["मुख्य अन्न", "पौष्टिक", "उगावो आसान"]
+    },
+    "maize": {
+      "name": "मक्का",
+      "season": "खरीफ",
+      "waterNeeds": "मध्यम",
+      "benefits": ["जल्दी वाढे", "घणा काम में आवे", "फसल फेरबदल में सारो"]
+    },
+    "soybean": {
+      "name": "सोयाबीन",
+      "season": "खरीफ",
+      "waterNeeds": "थोड़ो",
+      "benefits": ["नाइट्रोजन बांधवां", "ऊंचो प्रोटीन", "माटी वास्ते सारो"]
+    }
+  }
+}
+

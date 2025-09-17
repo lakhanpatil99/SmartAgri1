@@ -1,0 +1,77 @@
+{
+  "navbar": {
+    "brand": "स्मार्ट एग्री",
+    "dashboard": "डैशबोर्ड",
+    "rainwater": "वर्षा जल",
+    "knowledgeHub": "कृषि ज्ञान केंद्र",
+    "irrigationScheduler": "सिंचाई समय-सारिणी",
+    "profile": "प्रोफ़ाइल",
+    "logout": "लॉग आउट",
+    "language": "भाषा"
+  },
+  "dashboard": {
+    "title": "स्मार्ट कृषि डैशबोर्ड",
+    "welcome": "वापस स्वागत है, {{name}}! आपका खेती का सारांश यहाँ है।",
+    "viewSoilData": "मिट्टी का डेटा देखें",
+    "noData": "कोई डेटा उपलब्ध नहीं",
+    "updated": "अपडेट"
+  },
+  "soilData": {
+    "title": "मिट्टी डेटा",
+    "moisture": "नमी",
+    "moisturePercent": "नमी (%)",
+    "temperature": "तापमान",
+    "temperatureC": "तापमान (°C)",
+    "ph": "pH स्तर",
+    "npk": "NPK",
+    "n": "N",
+    "p": "P",
+    "k": "K",
+    "updated": "अपडेट"
+  },
+  "irrigation": {
+    "title": "सिंचाई स्थिति",
+    "optimal": "उत्तम नमी",
+    "needed": "सिंचाई आवश्यक",
+    "notNeeded": "सिंचाई की ज़रूरत नहीं",
+    "currentMoisture": "वर्तमान नमी",
+    "temperature": "तापमान"
+  },
+  "crops": {
+    "title": "अनुशंसित फसलें",
+    "water": {
+      "low": "कम पानी",
+      "medium": "मध्यम पानी",
+      "high": "अधिक पानी"
+    },
+    "season": {
+      "kharif": "खरीफ",
+      "rabi": "रबी"
+    },
+    "rice": {
+      "name": "धान",
+      "season": "खरीफ",
+      "waterNeeds": "अधिक",
+      "benefits": ["उच्च उत्पादन", "अच्छा बाजार भाव", "गीली स्थिति के लिए उपयुक्त"]
+    },
+    "wheat": {
+      "name": "गेहूँ",
+      "season": "रबी",
+      "waterNeeds": "मध्यम",
+      "benefits": ["मुख्य अनाज", "पौष्टिक", "उगाना आसान"]
+    },
+    "maize": {
+      "name": "मक्का",
+      "season": "खरीफ",
+      "waterNeeds": "मध्यम",
+      "benefits": ["तेजी से बढ़ने वाली", "कई उपयोग", "फसल चक्र के लिए अच्छा"]
+    },
+    "soybean": {
+      "name": "सोयाबीन",
+      "season": "खरीफ",
+      "waterNeeds": "कम",
+      "benefits": ["नाइट्रोजन स्थिरीकरण", "उच्च प्रोटीन", "मिट्टी के लिए अच्छा"]
+    }
+  }
+}
+

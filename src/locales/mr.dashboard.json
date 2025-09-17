@@ -1,0 +1,77 @@
+{
+  "navbar": {
+    "brand": "स्मार्ट अॅग्री",
+    "dashboard": "डॅशबोर्ड",
+    "rainwater": "पावसाचे पाणी",
+    "knowledgeHub": "कृषी ज्ञान केंद्र",
+    "irrigationScheduler": "सिंचन वेळापत्रक",
+    "profile": "प्रोफाइल",
+    "logout": "लॉग आउट",
+    "language": "भाषा"
+  },
+  "dashboard": {
+    "title": "स्मार्ट शेती डॅशबोर्ड",
+    "welcome": "परत स्वागत आहे, {{name}}! आपला शेतीचा आढावा येथे आहे.",
+    "viewSoilData": "मातीचा डेटा पाहा",
+    "noData": "डेटा उपलब्ध नाही",
+    "updated": "अपडेट"
+  },
+  "soilData": {
+    "title": "माती डेटा",
+    "moisture": "आर्द्रता",
+    "moisturePercent": "आर्द्रता (%)",
+    "temperature": "तापमान",
+    "temperatureC": "तापमान (°C)",
+    "ph": "pH पातळी",
+    "npk": "NPK",
+    "n": "N",
+    "p": "P",
+    "k": "K",
+    "updated": "अपडेट"
+  },
+  "irrigation": {
+    "title": "सिंचन स्थिती",
+    "optimal": "सर्वोत्तम आर्द्रता",
+    "needed": "सिंचन आवश्यक",
+    "notNeeded": "सिंचनाची गरज नाही",
+    "currentMoisture": "सध्याची आर्द्रता",
+    "temperature": "तापमान"
+  },
+  "crops": {
+    "title": "शिफारस केलेली पिके",
+    "water": {
+      "low": "कमी पाणी",
+      "medium": "मध्यम पाणी",
+      "high": "जास्त पाणी"
+    },
+    "season": {
+      "kharif": "खरीप",
+      "rabi": "रबी"
+    },
+    "rice": {
+      "name": "भात",
+      "season": "खरीप",
+      "waterNeeds": "जास्त",
+      "benefits": ["जास्त उत्पादन", "चांगला बाजारभाव", "ओलसर स्थितीत योग्य"]
+    },
+    "wheat": {
+      "name": "गहू",
+      "season": "रबी",
+      "waterNeeds": "मध्यम",
+      "benefits": ["मुख्य अन्नधान्य", "पौष्टिक", "लावणे सोपे"]
+    },
+    "maize": {
+      "name": "मका",
+      "season": "खरीप",
+      "waterNeeds": "मध्यम",
+      "benefits": ["लवकर वाढणारे", "अनेक उपयोग", "पीक फेरपालटासाठी चांगले"]
+    },
+    "soybean": {
+      "name": "सोयाबीन",
+      "season": "खरीप",
+      "waterNeeds": "कमी",
+      "benefits": ["नायट्रोजन स्थिरीकरण", "उच्च प्रथिने", "मातीसाठी चांगले"]
+    }
+  }
+}
+

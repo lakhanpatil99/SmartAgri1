@@ -1,0 +1,77 @@
+{
+  "navbar": {
+    "brand": "Smart Agri",
+    "dashboard": "Dashboard",
+    "rainwater": "Rainwater",
+    "knowledgeHub": "Knowledge Hub",
+    "irrigationScheduler": "Irrigation Scheduler",
+    "profile": "Profile",
+    "logout": "Logout",
+    "language": "Language"
+  },
+  "dashboard": {
+    "title": "Smart Agriculture Dashboard",
+    "welcome": "Welcome back, {{name}}! Here’s your farming overview.",
+    "viewSoilData": "View Soil Data",
+    "noData": "No data available",
+    "updated": "Updated"
+  },
+  "soilData": {
+    "title": "Soil Data",
+    "moisture": "Moisture",
+    "moisturePercent": "Moisture (%)",
+    "temperature": "Temperature",
+    "temperatureC": "Temperature (°C)",
+    "ph": "pH Level",
+    "npk": "NPK",
+    "n": "N",
+    "p": "P",
+    "k": "K",
+    "updated": "Updated"
+  },
+  "irrigation": {
+    "title": "Irrigation Status",
+    "optimal": "Optimal Moisture",
+    "needed": "Irrigation Needed",
+    "notNeeded": "No Irrigation Required",
+    "currentMoisture": "Current moisture",
+    "temperature": "Temperature"
+  },
+  "crops": {
+    "title": "Recommended Crops",
+    "water": {
+      "low": "Low water",
+      "medium": "Medium water",
+      "high": "High water"
+    },
+    "season": {
+      "kharif": "Kharif",
+      "rabi": "Rabi"
+    },
+    "rice": {
+      "name": "Rice",
+      "season": "Kharif",
+      "waterNeeds": "High",
+      "benefits": ["High yield", "Good market price", "Suitable for wet conditions"]
+    },
+    "wheat": {
+      "name": "Wheat",
+      "season": "Rabi",
+      "waterNeeds": "Medium",
+      "benefits": ["Staple crop", "Good nutrition", "Easy to grow"]
+    },
+    "maize": {
+      "name": "Maize",
+      "season": "Kharif",
+      "waterNeeds": "Medium",
+      "benefits": ["Fast growing", "Multiple uses", "Good for rotation"]
+    },
+    "soybean": {
+      "name": "Soybean",
+      "season": "Kharif",
+      "waterNeeds": "Low",
+      "benefits": ["Nitrogen fixing", "High protein", "Good for soil"]
+    }
+  }
+}
+
