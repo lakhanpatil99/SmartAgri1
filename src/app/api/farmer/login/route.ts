@@ -3,6 +3,11 @@ import connectDB from '@/lib/mongodb';
 import Farmer from '@/models/Farmer';
 import { generateToken } from '@/lib/jwt';
 
+// Check for required environment variables
+if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
+  throw new Error('JWT_SECRET environment variable is not set in production');
+}
+
 // Check if we're in development mode
 const isDev = process.env.NODE_ENV === 'development';
 const USE_MOCK_AUTH = isDev;
@@ -108,6 +113,19 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error('Error during farmer login:', error);
+    
+    // Handle specific error types
+    if (error instanceof Error && error.message.includes('JWT_SECRET')) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Server configuration error',
+          error: 'Authentication service unavailable'
+        },
+        { status: 500 }
+      );
+    }
+    
     return NextResponse.json(
       {
         success: false,

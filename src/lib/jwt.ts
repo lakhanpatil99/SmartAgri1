@@ -1,6 +1,8 @@
 import jwt from 'jsonwebtoken';
+import { validateJwtSecret } from './env-validator';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-in-production';
+// Use centralized validator for JWT secret
+const JWT_SECRET = validateJwtSecret();
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
 export interface JWTPayload {
@@ -16,6 +18,19 @@ export interface JWTPayload {
  * @returns JWT token string
  */
 export function generateToken(payload: JWTPayload): string {
+  if (!JWT_SECRET) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Cannot generate token: JWT_SECRET is not defined in production');
+    } else {
+      console.warn('Using insecure fallback secret for development only');
+      return jwt.sign(payload, 'insecure-dev-secret-do-not-use-in-production', {
+        expiresIn: JWT_EXPIRES_IN,
+        issuer: 'smart-agri',
+        audience: 'farmers'
+      } as jwt.SignOptions);
+    }
+  }
+  
   return jwt.sign(payload, JWT_SECRET, {
     expiresIn: JWT_EXPIRES_IN,
     issuer: 'smart-agri',
@@ -40,6 +55,20 @@ export function verifyToken(token: string): JWTPayload | null {
   }
 
   try {
+    if (!JWT_SECRET) {
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error('JWT_SECRET is not defined in production environment');
+      } else {
+        // In development, use fallback secret (same as in generateToken)
+        console.warn('Using insecure fallback secret for development only');
+        const decoded = jwt.verify(token, 'insecure-dev-secret-do-not-use-in-production', {
+          issuer: 'smart-agri',
+          audience: 'farmers'
+        } as jwt.VerifyOptions) as JWTPayload;
+        return decoded;
+      }
+    }
+    
     const decoded = jwt.verify(token, JWT_SECRET, {
       issuer: 'smart-agri',
       audience: 'farmers'

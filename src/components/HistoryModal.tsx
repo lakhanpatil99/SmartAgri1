@@ -4,11 +4,25 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, History, Calendar, Download } from 'lucide-react';
 
+interface RainfallDataItem {
+  date: string;
+  rainfall: number;
+  prediction: number;
+  accuracy: number;
+}
+
+interface StorageDataItem {
+  date: string;
+  level: number;
+  usage: number;
+  refill: number;
+}
+
 interface HistoryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  rainfallData: any[];
-  storageData: any[];
+  rainfallData: RainfallDataItem[];
+  storageData: StorageDataItem[];
 }
 
 export default function HistoryModal({ isOpen, onClose, rainfallData, storageData }: HistoryModalProps) {

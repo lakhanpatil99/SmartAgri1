@@ -51,8 +51,8 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Error fetching soil data:', error);
     
-    // If there's a connection error, fall back to mock data
-    if (error instanceof Error && error.message.includes('ECONNREFUSED')) {
+    // Handle MongoDB connection errors properly
+    if (error instanceof Error && (error.message.includes('ECONNREFUSED') || error.message.includes('MongoNetworkError'))) {
       console.log('Falling back to mock data due to connection error');
       const { searchParams } = new URL(request.url);
       const limit = parseInt(searchParams.get('limit') || '100');

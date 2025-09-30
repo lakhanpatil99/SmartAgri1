@@ -119,15 +119,17 @@ export function getMockSoilData(limit: number = 10, page: number = 1, sort: stri
   const startIndex = (page - 1) * limit;
   const endIndex = page * limit;
   
-  let sortedData = [...mockSoilData];
+  const sortedData = [...mockSoilData];
   
-  // Handle sorting
-  if (sort.startsWith('-')) {
-    const field = sort.substring(1) as keyof MockSoilData;
-    sortedData.sort((a, b) => (a[field] > b[field] ? -1 : 1));
-  } else {
-    const field = sort as keyof MockSoilData;
-    sortedData.sort((a, b) => (a[field] > b[field] ? 1 : -1));
+  // Sort data if needed
+  if (sort) {
+    const isDesc = sort.startsWith('-');
+    const field = isDesc ? sort.substring(1) : sort;
+    sortedData.sort((a, b) => {
+      const valA = a[field as keyof typeof a];
+      const valB = b[field as keyof typeof b];
+      return isDesc ? (valB > valA ? 1 : -1) : (valA > valB ? 1 : -1);
+    });
   }
   
   return {

@@ -46,6 +46,7 @@ export default function IrrigationScheduler() {
   const [currentView, setCurrentView] = useState<'week' | 'day'>('week');
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showForm, setShowForm] = useState(false);
+  const [selectedCrop, setSelectedCrop] = useState<{id: string; name: string; waterNeeds: number} | null>(null);
   const [formData, setFormData] = useState<IrrigationSchedule>({
     id: '',
     title: '',

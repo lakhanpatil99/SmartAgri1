@@ -1,5 +1,9 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
+import { validateEnvironmentVariables, validateNextAuthUrl } from './env-validator';
+
+// Validate all required environment variables on startup
+validateEnvironmentVariables();
 
 declare module 'next-auth' {
   interface Session {
@@ -13,6 +17,10 @@ declare module 'next-auth' {
 }
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.JWT_SECRET,
+  adapter: MongoDBAdapter({
+    client: (async () => (await import('./mongodb')).default)()
+  }),
   providers: [
     CredentialsProvider({
       name: 'credentials',

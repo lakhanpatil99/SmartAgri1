@@ -5,12 +5,10 @@ const isDev = process.env.NODE_ENV === 'development';
 // Allow using mock data in development mode
 const USE_MOCK_DATA = process.env.USE_MOCK_DATA === 'true';
 
-// MongoDB connection string with fallback
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/smart-agri';
+import { validateMongoDBUri } from './env-validator';
 
-if (!MONGODB_URI && !USE_MOCK_DATA) {
-  throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
-}
+// Validate MongoDB URI using centralized validator
+const MONGODB_URI = validateMongoDBUri();
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -76,7 +74,7 @@ async function connectDB(): Promise<typeof mongoose | null> {
       socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
+    cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongoose) => {
       console.log('✅ MongoDB connected successfully');
       cached.isConnected = true;
       return mongoose;
@@ -86,6 +84,11 @@ async function connectDB(): Promise<typeof mongoose | null> {
         console.log('💡 Set USE_MOCK_DATA=true in .env.local to use mock data instead');
       } else {
         console.error('❌ MongoDB connection error:', error);
+        // In production, we should handle this more gracefully
+        if (process.env.NODE_ENV === 'production') {
+          // Log the error for monitoring systems to pick up
+          console.error('CRITICAL: Failed to connect to MongoDB in production environment');
+        }
       }
       
       cached.promise = null;

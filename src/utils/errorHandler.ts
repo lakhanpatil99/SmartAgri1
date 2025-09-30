@@ -21,7 +21,7 @@ export function handleApiError(error: unknown, defaultMessage = 'An unexpected e
   
   // Default error response
   let statusCode = 500;
-  let errorResponse: ErrorResponse = {
+  const errorResponse: ErrorResponse = {
     success: false,
     message: defaultMessage,
   };
